@@ -2,14 +2,17 @@
 
 Assign actions to buttons, gestures and events on your iPhone. It's the idea behind Activator, rebuilt from scratch for rootless jailbreaks.
 
-Pick an event, choose where it counts (anywhere, the Home Screen, in apps or the Lock Screen), and give it one or more actions to run.
+Pick a trigger, choose where it counts (anywhere, the Home Screen, in apps, the Lock Screen, the App Switcher, or only in the apps you pick), and give it one or more actions to run.
+
+Current version: **0.50.0**
 
 ## Install
 
-1. In Sileo or Zebra, add the repo **https://alienjax.github.io/repo/** or download from **https://github.com/alienjax/Jax-Octopus/releases/**
+1. In Sileo or Zebra, add the repo **https://alienjax.github.io/repo/**, or download the .deb from **https://github.com/alienjax/Jax-Octopus/releases/**
 2. Install **Jax Octopus**, then respring.
 3. Open **Settings › Jax Octopus**.
-4. Most of the configurations **do not require a restring**
+
+Changes in Settings take effect right away, without a respring.
 
 Requirements:
 - An iPhone with a rootless jailbreak (Dopamine) on iOS 15 or 16
@@ -17,85 +20,146 @@ Requirements:
 
 It's been tested on an iPhone SE (3rd generation) running iOS 16.3.1.
 
-## Events
+Jax Octopus was called Jax Configurator up to 0.6.0. Installing it removes Jax Configurator, and your settings, registration and extensions carry over.
 
-| Group | Events |
+## Places
+
+- **Anywhere** is the fallback: it covers every place that has nothing of its own for that trigger.
+- **At Home Screen**, **In Apps** and **At Lock Screen**
+- **In App Switcher:** actions that run only while the App Switcher is on screen. One-finger swipes left and right there replace going through the apps. With One Finger Up assigned there, swiping a card up runs its actions and the card slides back instead of closing the app.
+- **Specific Apps:** a section for each app you add with **Add App…**
+  - **When Launched:** actions that run by themselves as the app comes to the screen
+  - **When Exited:** actions that run by themselves as you leave the app for the Home Screen or another app. For example, turn Rotation Lock on When Launched and off When Exited.
+  - **Add Trigger for (the app):** triggers that work only while that app is open, instead of In Apps' or Anywhere's
+  - **Remove App** takes the app out with everything it had
+
+## Triggers
+
+| Group | Triggers |
 | --- | --- |
-| Home Button | single press, double press, triple press¹, hold |
-| Side Button | hold |
+| Combined Triggers | two or more of the triggers below within 1.5 seconds |
+| Home Button | press, double press, triple press¹, hold |
+| Touch ID | touch, double touch, touch and hold: a finger resting on the Home button without pressing it |
+| Face ID | face recognized, face not recognized, at the Lock Screen (iPhones with Face ID) |
+| Side Button | press, double press, triple press, hold |
 | Volume Buttons | up or down: press, double press, hold; up and down together |
-| Status Bar | tap, double tap, hold, swipe left, swipe right |
+| Status Bar | tap, double tap, hold, swipe left, swipe right; tap, double tap or hold on the left or right side |
 | Home Screen | double tap empty space, pinch in, pinch out |
-| Finger Swipes | two, three or four fingers, left or right |
-| Motion | shake |
+| App Icons | swipe up or down on any app's icon, or on one app's icon |
+| Finger Swipes | two, three or four fingers left or right; three or four fingers up or down; one finger in the App Switcher |
+| Screen Edges | swipe in from the left or right edge, top or bottom half |
+| Motion | shake, placed face down, picked up |
 | Lock & Screen | device locked, device unlocked, screen on, screen off |
 | Power & Audio | charger connected or disconnected, headphones connected or disconnected, Ring/Silent switch |
-| App Opened | any app you pick, each time it comes to the screen |
+| Wi-Fi | joined or left any network, or one you pick |
+| Bluetooth | any device, or one you pick, connected or disconnected |
+| CarPlay | connected, disconnected |
+| Battery | drops to, or charges to, a level you pick |
+| Scheduled | a time of day on the days you pick, even while the phone is locked |
+| Notifications | any notification, or one from an app you pick, as it arrives |
+| Focus | any Focus turned on, Focus turned off, or one Focus you pick turned on or off |
+| When Launched, When Exited | each app in Specific Apps |
 
 ¹ iOS only listens for a triple press of the Home button while an Accessibility Shortcut is set.
 
-When an event has actions where you are, they replace what iOS would normally do: the App Switcher, Siri, the power-off slider, changing the volume or scrolling to the top. With nothing assigned, everything works as usual.
+When a trigger has actions where you are, they replace what iOS would normally do: the App Switcher, Siri, the power-off slider, changing the volume or scrolling to the top. With nothing assigned, everything works as usual. On iPhones with a Home button, pressing it together with the side button always takes iOS's screenshot.
+
+**Combined Triggers:** with Touch ID in a combination, a resting finger works like a modifier key: the combination runs each time the other trigger happens while your finger is on the sensor. A touch just before works too.
+
+**Notifications:** each notification trigger can run only for notifications that contain certain words (**Only If It Contains**, plus **And Also Contains** for a second word that must be there too), **Hide the Notification** (with no actions, it hides the matching notifications everywhere), and run **At Most Once Every** 10 seconds, minute, 5 minutes or hour.
+
+## Only When (conditions)
+
+A trigger's actions can run only when all of its conditions are true. Each one can be reversed, like Not on Wi-Fi.
+
+- **Wi-Fi:** on any network, or on one network
+- **Bluetooth:** any device connected, or one device
+- **Power & Audio:** headphones connected, charger connected, Silent Mode on
+- **Battery:** below or above a level
+- **Time:** between two times, on the days you pick
+- **Apps:** a certain app in front
+- **Focus:** any Focus on, or during one Focus you pick
+
+When they aren't all true, Anywhere's actions run, or iOS does its usual thing.
 
 ## Actions
 
-- **System:** Go Home, Lock Device, App Switcher, Control Center, Notification Center, Siri, Take Screenshot, Set Clipboard… (replaces the clipboard with your text, or clears it if you leave the text empty), Respring, Do Nothing
-- **Toggles:** Flashlight, Wi-Fi, Bluetooth, Airplane Mode, Rotation Lock, Do Not Disturb, Low Power Mode, Dark Mode
-- **Media:** Play/Pause, Next Track, Previous Track, Volume Up, Volume Down
-- **Screen:** Brightness Up, Brightness Down
+- **System:** Go Home, Lock Device, Unlock, App Switcher, Control Center, Notification Center, Spotlight, Siri, Reachability, Take Screenshot, Set Clipboard…, Respring, Safe Mode, Reboot, Do Nothing
+- **Toggles:** each as **Toggle**, **On** or **Off**: Flashlight, Wi-Fi, Bluetooth, Airplane Mode, Rotation Lock, Do Not Disturb, Low Power Mode, Dark Mode, Cellular Data, Location Services, Personal Hotspot, Silent Mode, VPN
+- **Display:** Reduce White Point, Night Shift, True Tone, Grayscale, Auto-Brightness
+- **Media:** Play/Pause, Next Track, Previous Track, Volume Up, Volume Down, Set Volume to…
+- **Screen:** Brightness Up, Brightness Down, Set Brightness to…
 - **Scrolling:** Scroll to Top and Scroll to Bottom, in the app you're using
-- **Apps:** Open App…, Previous App, Close Current App, Quit All Apps (keeps the app playing audio)
+- **Apps:** Open App…, Previous App, Back Through Recent Apps, Forward Through Recent Apps, Close Current App, Quit All Apps (leaves the app playing audio open, and the apps you pick)
+- **Menus:** Show Menu… puts one of your menus on screen to pick an action from (full version)
+- **Profiles:** Switch to Profile…, Next Profile
+- **Timing:** Wait… holds back the actions after it, from a tenth of a second to an hour
 - **Custom:** Open URL…, Run Shortcut…, Run Command… (`/bin/sh` as mobile), Post Darwin Notification…
 - Actions that other tweaks add (see [For tweak developers](#for-tweak-developers))
 
-On the Lock Screen, Open App, Open URL and Run Shortcut ask for Touch ID or your passcode first.
+At the Lock Screen, actions that open something (apps, URLs, shortcuts, Spotlight) ask for Touch ID or your passcode first.
 
 ## Settings
 
 Everything is in **Settings › Jax Octopus**.
 
-- **Assign Actions:** Anywhere, At Home Screen, In Apps and At Lock Screen. Each one lists the events that make sense there, with what's assigned to them. Tap an event to choose its actions. They run in the order shown, and you can swipe left on one to remove it.
-- **Anywhere** is the fallback: it covers any place that has nothing of its own for that event.
-- **Run Now** runs an event's actions straight away, so you can try them without doing the gesture.
-- **App Opened** is at the bottom of Anywhere. Tap **Add App…**, pick the app, then its actions. They run each time the app comes to the screen: from its icon, the App Switcher, a notification or a link. They don't run while the phone is locked, or when you unlock back into the app you were using.
-- **All Assignments** shows everything that's assigned on one page.
-- **Turned Off in Apps:** Jax Octopus leaves everything alone while one of these apps is open.
-- **Swipes Take Over** (on by default): a finger swipe with actions only runs them, so pages, lists and photos under your fingers stay put. Turn it off to let them move with the swipe as well.
-- **Volume Hold Time** is how long a volume button has to be held for Hold.
-- **Diagnostics** shows a note at the top of the screen for every event Jax Octopus sees and what it ran.
-- **Compatibility Check** lists which events and actions work on your iOS version.
+- **Search** finds triggers and actions. An action shows where it's assigned, and **Add to a Trigger…** assigns it.
+- **Assign Actions:** pick a place, then a trigger, then its actions. They run in the order shown: hold one and drag it to move it, swipe left to remove it. **Run Now** runs them straight away, so you can try them without doing the gesture.
+- To remove a trigger's actions without opening it, swipe left on it in the list. Touch and hold it to remove just one of them.
+- **All Assignments** shows everything that's assigned, place by place, on one page.
+- **Menus:** lists of actions you build, shown on screen by Show Menu… to pick one from.
+- **Profiles:** sets of assignments to switch between. A profile keeps only what it does differently from Default.
+- **Turn Off Octopus in Apps:** Jax Octopus leaves everything alone while one of these apps is open.
+- **Status Bar Center** sets how wide the middle of the status bar is, between its left and right sides.
+- **Diagnostics** shows a note at the top of the screen for every trigger Jax Octopus sees and what it ran.
+- **Compatibility Check** lists which triggers and actions work on your iOS version. Pull down to check again.
+- **Export Settings** and **Import Settings**, from Files or from Filza
+- **Crash guard:** if SpringBoard crashes twice within 30 seconds of starting, Jax Octopus turns itself off and tells you.
+- **About** links to the releases here, and **Report a Problem** opens the issues.
 
 ## Free and full version
 
-The free version runs one assignment: one event, in one place, with one action. A registration code unlocks everything.
+The free version runs one assignment: one trigger, in one place, with one action. A registration code unlocks everything.
 
-To unlock it, go to **Settings › Jax Octopus › Unlock Full Version** and enter your email address and code. You can also buy a code from there. Each code only works with the email address it was made for.
+To unlock it, go to **Settings › Jax Octopus › Unlock Full Version** and enter your email address and code. You can also buy a code from there. Each code only works with the email address it was made for. Some codes are made to stop working at a set time: Registration shows until when, and when it's over Jax Octopus goes back to the free version by itself.
 
-## configuratorctl
+## octopusctl
 
 A command-line tool for NewTerm or SSH, as mobile or root:
 
 ```
-configuratorctl events                              list the events
-configuratorctl actions                             list the actions
-configuratorctl list                                show what's assigned
-configuratorctl send home.double app                do what an event would (in a place)
-configuratorctl run flashlight                      run an action now
-configuratorctl run app:com.apple.camera
-configuratorctl assign volup.hold lockscreen nexttrack
-configuratorctl assign app.opened:com.apple.mobilesafari anywhere dnd
-configuratorctl clear volup.hold                    remove an event's actions everywhere
-configuratorctl check                               which events and actions work on this iOS version
-configuratorctl register <email> <code>             unlock the full version
-configuratorctl unregister                          back to the free version
+octopusctl events                              list the triggers
+octopusctl actions                             list the actions
+octopusctl list                                show what's assigned
+octopusctl recent                              the apps Back and Forward Through Recent Apps go through
+octopusctl send home.double app                do what a trigger would (in a place)
+octopusctl run flashlight                      run an action now
+octopusctl run app:com.apple.camera
+octopusctl assign volup.hold lockscreen nexttrack
+octopusctl assign combo:volup.press+touchid.touch anywhere flashlight
+octopusctl assign notification:com.apple.MobileSMS anywhere flashlight wait:2 flashlight
+octopusctl apps com.apple.mobilesafari          Specific Apps' apps
+octopusctl assign app.opened:com.apple.mobilesafari app:com.apple.mobilesafari on:rotationlock
+octopusctl assign app.closed:com.apple.mobilesafari app:com.apple.mobilesafari off:rotationlock
+octopusctl when volup.hold anywhere wifi.network:Home !headphones
+octopusctl conditions                          list the conditions
+octopusctl clear volup.hold                    remove a trigger's actions everywhere
+octopusctl profiles                            list the profiles
+octopusctl profile Work                        use a profile (default: Default)
+octopusctl menus                               list the menus
+octopusctl focus                               list the Focus modes
+octopusctl check                               which triggers and actions work on this iOS version
+octopusctl register <email> <code>             unlock the full version
+octopusctl unregister                          back to the free version
 ```
 
 ## For tweak developers
 
-Your tweak can add its own events and actions to Jax Octopus with a plist in `/var/jb/Library/JaxConfigurator/Extensions/`. Make the plist readable by everyone (`chmod 644`). There's nothing to link against, because everything goes through Darwin notifications.
+Your tweak can add its own triggers and actions to Jax Octopus with a plist in `/var/jb/Library/JaxOctopus/Extensions/`. Make the plist readable by everyone (`chmod 644`). There's nothing to link against, because everything goes through Darwin notifications.
 
 - **Actions:** when one runs, Jax Octopus posts its notification. Your tweak listens for it with `notify_register_dispatch`.
-- **Events:** your tweak posts the notification (`notify_post`) when the thing happens, and Jax Octopus runs whatever is assigned to it.
-- `modes` is optional. It limits where an event can be assigned, using `anywhere`, `homescreen`, `app` and `lockscreen`.
+- **Triggers** (`events`): your tweak posts the notification (`notify_post`) when the thing happens, and Jax Octopus runs whatever is assigned to it.
+- `note` is optional, a line shown under the title. `modes` is optional too: it limits where a trigger can be assigned, using `anywhere`, `homescreen`, `app`, `lockscreen` and `appswitcher`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -142,3 +206,5 @@ Found a bug or want a feature? Open an [issue](https://github.com/alienjax/Jax-O
 ## Credits
 
 Inspired by Activator by Ryan Petrich. None of its code is used.
+
+Octopus icon by Hendrik Hermawan, from [Noun Project](https://thenounproject.com/browse/icons/term/octopus/).
