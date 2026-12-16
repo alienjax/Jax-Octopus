@@ -4,8 +4,6 @@ Assign actions to buttons, gestures and events on your iPhone. It's the idea beh
 
 Pick a trigger, choose where it counts (anywhere, the Home Screen, in apps, the Lock Screen, the App Switcher, or only in the apps you pick), and give it one or more actions to run.
 
-Current version: **0.50.0**
-
 ## Install
 
 1. In Sileo or Zebra, add the repo **https://alienjax.github.io/repo/**, or download the .deb from **https://github.com/alienjax/Jax-Octopus/releases/**
@@ -206,5 +204,3 @@ Found a bug or want a feature? Open an [issue](https://github.com/alienjax/Jax-O
 ## Credits
 
 Inspired by Activator by Ryan Petrich. None of its code is used.
-
-Octopus icon by Hendrik Hermawan, from [Noun Project](https://thenounproject.com/browse/icons/term/octopus/).
